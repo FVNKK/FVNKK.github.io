@@ -1,13 +1,4 @@
 <!DOCTYPE html>
-<!--
-  看下面这行真实的代码：
-      <h1 class="wordmark">LIN / 林</h1>
-  拆成四部分：
-      <h1 ...>        尖括号里的叫「标签」，是给浏览器的指令，屏幕上看不到
-      class="..."     给这块东西起的外号，让 CSS 按外号上颜色/字号，你不用管
-      LIN / 林        尖括号外面的字，才是真正显示在屏幕上的东西 ✅ 只改这里
-      </h1>           带斜杠 = 「这个标签到此结束」
--->
 <html lang="zh-CN">
 <head>
   <!-- 页面编码与手机缩放：一般不用改 -->
@@ -60,9 +51,7 @@
                <h1 class="wordmark"> ... </h1>
                ├─ <h1 ...>   标题指令，浏览器不显示
                ├─ class=     外号，CSS 靠它上色/定字号，别改
-               └─ 中间的字   真正显示的内容 ↓↓↓ 只改这些
-               改法：把 LIN 换成你的英文名，把 林 换成你的中文名，
-                     把 v.2026 换成 v.你的年份。尖括号里的东西一律别动。 -->
+               └─ 中间的字   真正显示的内容 ↓↓↓ 只改这些-->
           <h1 class="wordmark">
             <span class="plate plate--en">M</span><span class="slash" aria-hidden="true">/</span><span class="plate plate--zh">苗</span><sup class="version">v.2026</sup>
           </h1>
@@ -154,7 +143,7 @@
 
           <!-- 深色通行证：纯装饰，读屏器会忽略；号码和文字随意改 -->
           <div class="pass" aria-hidden="true">
-            <div class="pass__head"><span>LIN / ACCESS</span><span>NO. 07</span></div>
+            <div class="pass__head"><span>M / ACCESS</span><span>NO. 07</span></div>
             <div class="pass__matrix"></div>
             <div class="pass__num">07</div>
             <div class="pass__foot"><span>STAFF</span><span>ALL AREAS</span></div>
@@ -283,7 +272,7 @@
               <div class="ticket__body pass-ticket">
                 <!-- 左侧主票面 -->
                 <div class="pass-ticket__main">
-                  <div class="pass-ticket__head"><span>LIN AIR / BOARDING PASS</span><span>NO. WN-001</span></div>
+                  <div class="pass-ticket__head"><span>M AIR / BOARDING PASS</span><span>NO. WN-001</span></div>
                   <h3 class="pass-ticket__title" id="work-white-noise">WHITE NOISE</h3>
                   <p class="pass-ticket__zh zh">白噪音</p>
                   <div class="pass-ticket__route">
@@ -294,7 +283,7 @@
                   <p class="pass-ticket__desc">A sound page that plays nothing but room tone — to cover the sound from downstairs.</p>
                   <!-- 四个字段：PASSENGER / GATE / SEAT / DATE -->
                   <dl class="pass-ticket__fields">
-                    <div><dt>PASSENGER</dt><dd>LIN</dd></div>
+                    <div><dt>PASSENGER</dt><dd>M</dd></div>
                     <div><dt>GATE</dt><dd>01</dd></div>
                     <div><dt>SEAT</dt><dd>02A</dd></div>
                     <div><dt>DATE</dt><dd>2026</dd></div>
@@ -409,9 +398,9 @@
           <!-- 左侧 ID 档案卡：姓名 / 编号 / 大字 / 四条字段 / 底部一行小字 -->
           <aside class="idcard" aria-label="Personnel card for Lin">
             <!-- 卡片顶部：姓名 + 编号 -->
-            <div class="idcard__top"><span>LIN / 林</span><span>FILE NO. 0007</span></div>
+            <div class="idcard__top"><span>M</span><span>FILE NO. 0007</span></div>
             <!-- 卡片中间的大字：中文名或代号；字号在 style.css 的 .idcard__char 改 -->
-            <div class="idcard__char zh" aria-hidden="true">林</div>
+            <div class="idcard__char zh" aria-hidden="true">M</div>
             <!-- 四条字段：ROLE / ORIGIN / SINCE / STATUS -->
             <dl class="idcard__fields">
               <div><dt>ROLE</dt><dd>DESIGNER / DEVELOPER</dd></div>
@@ -425,14 +414,14 @@
           <!-- 右侧正文 -->
           <div class="about__body">
             <!-- 中文简介（24px 大字） -->
-            <p class="zh-lead about__lead">林。设计师，偶尔做声音。白天设计界面，夜里做一些没什么人看的东西：只放杂音的页面、一本空白的书、记录关机的图。</p>
+            <p class="zh-lead about__lead">这是我的第一个个人网站，我在尝试借助ai学习一些基础的编程知识。</p>
             <!-- 英文简介 -->
-            <p class="about__en">I'm Lin — a designer who writes code and an occasional sound-maker. I care about small, exact things: a button that responds in the right amount of time, a page that loads before you notice, a line break that makes a sentence feel finished.</p>
+            <p class="about__en">This is my first personal website, where I'm trying to learn some basic programming skills with the help of AI.</p>
 
             <!-- 引用区：中文一句 + 英文翻译；左边竖线的颜色在 style.css 的 .quote 里改 -->
             <blockquote class="quote">
-              <p class="zh">「我最喜欢的一刻，是事情已经结束，但还没有关机。」</p>
-              <p class="quote__en">My favorite moment is after something is finished, but before it's switched off.</p>
+              <p class="zh">「学无止境」</p>
+              <p class="quote__en">There is no end to learning.</p>
             </blockquote>
 
             <!-- ★★ 现场拆解：能力条（改百分比）★★
@@ -623,7 +612,7 @@
       <div class="footer__grid">
         <!-- 第一列：名字 + 版权年份 -->
         <div class="footer__col">
-          <p class="footer__big">LIN / 林</p>
+          <p class="footer__big">M</p>
           <p class="footer__small">© 2026 — built quietly, by hand.</p>
         </div>
         <!-- 第二列：实时时钟（JS 更新，data-clock 标记）+ 时区说明 -->

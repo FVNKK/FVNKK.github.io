@@ -48,15 +48,6 @@ departure-site/
   - 联系区的复制邮箱按钮（JS 仅做这一件事和时钟）。
   - 所有动效在 `prefers-reduced-motion` 下会被关闭。
 - 时钟固定为 `Asia/Shanghai`。改时区在 `assets/js/site.js` 的 `timeZone`。
-
----
-
-## 想换一种风格
-
-- 改 `:root` 里的 `--foam` / `--amber` / `--tan` / `--sage` 就能整体换气质。
-- 把 `.hero__stage` 的首屏拼贴换成一张你的图片或一个项目截图也可以，但注意保持 `overflow: clip`，避免横向滚动。
-- 如果你不想要中文像素字，把 `assets/css/style.css` 中的 `--zh` 改为系统字体、并删掉 Fusion Pixel 的 `@font-face` 即可；但中英混排效果会变。
-
 ---
 
 ## 字体授权
