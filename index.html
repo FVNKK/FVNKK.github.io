@@ -1,249 +1,41 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <!-- 页面编码与手机缩放：一般不用改 -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- 浏览器标签 -->
-  <title>Personal Departure Board</title>
-
-  <!-- 搜索引擎摘要：用一两句话介绍你 -->
-  <meta name="description" content="M — designer &amp; developer. A small personal site: selected work, field notes, and a way to say hello.">
-
-  <!-- 手机浏览器地址栏颜色：跟页面底色保持一致 -->
+  <title>M — Personal Website</title>
+  <meta name="description" content="Selected work by M.">
   <meta name="theme-color" content="#eeeeee">
 
-  <!-- 社交平台分享卡片：同时改标题和描述即可 -->
-  <meta property="og:title" content="M — Personal Departure Board">
-  <meta property="og:description" content="Designer &amp; developer making quiet things for screens — and a little sound.">
+  <meta property="og:title" content="M — Personal Website">
+  <meta property="og:description" content="Selected work by M.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://fvnkk.github.io/">
   <meta property="og:url" content="https://fvnkk.github.io/">
   <meta property="og:image" content="https://fvnkk.github.io/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- 浏览器标签小图标；想换图就改 favicon.svg -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-
-  <!-- 预加载两款像素字体，减少字体闪烁。换字体时，CSS 里的 @font-face 也要一起改 -->
   <link rel="preload" href="assets/fonts/DepartureMono-1.500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/FusionPixel-12px-zh_hans.woff2" as="font" type="font/woff2" crossorigin>
-
-  <!-- 全站样式入口；配色、字体大小、间距、响应式都在这里 -->
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <!-- 无障碍跳过链接：键盘用户按 Tab 时会出现，平时藏在屏幕外 -->
   <a class="skip-link" href="#main">跳到主要内容 / Skip to content</a>
 
-  <!-- ============================================================
-       首屏 HEADER / HERO
-       包含：左上大字名字、右上菜单、下方三件拼贴（信纸 / 剪报 / 通行证）
-       位置和大小在 style.css 的 .hero 区块里改
-       ============================================================ -->
-  <header class="hero" id="top">
-    <div class="wrap">
-      <div class="hero__head">
-        <div class="brand">
-          <!-- ★★ 现场拆解：这一块就是页面最顶上的大名字 ★★
-               下面一行完整写法：
-               <h1 class="wordmark"> ... </h1>
-               ├─ <h1 ...>   标题指令，浏览器不显示
-               ├─ class=     外号，CSS 靠它上色/定字号，别改
-               └─ 中间的字   真正显示的内容 ↓↓↓ 只改这些-->
-          <h1 class="wordmark">
-            <span class="plate plate--en">M</span><span class="slash" aria-hidden="true">/</span><span class="plate plate--zh">苗</span><sup class="version">v.2026</sup>
-          </h1>
-          <!-- 字标下的小字：站点类型 / 档案号；都可以改 -->
-          <p class="brand__sub">
-            <span class="blink-dot" aria-hidden="true"></span>
-            <span>PERSONAL DEPARTURE BOARD / 个人离港看板</span>
-            <span class="brand__no">FILE NO. 0007</span>
-          </p>
-        </div>
-        <!-- 右上菜单：点击跳到对应区块；href 要和下面 section 的 id 一致 -->
-        <nav class="hero__menu" aria-label="Primary">
-          <a href="#work">↓ SELECTED WORK</a>
-          <a href="#about">&gt; ABOUT</a>
-          <a href="#contact">♥ SAY HELLO</a>
-        </nav>
-      </div>
-
-      <!-- 首屏拼贴区：下面所有纸张 / 印章 / 线条都是 HTML + CSS + SVG 画的 -->
-      <div class="hero__stage">
-        <!-- 背景轨道线：纯装饰，可整段删掉，不影响功能 -->
-        <svg class="orbits" viewBox="0 0 760 760" fill="none" aria-hidden="true" focusable="false">
-          <g stroke="currentColor" stroke-width="1.2">
-            <circle cx="380" cy="380" r="330"/>
-            <circle cx="380" cy="380" r="250" stroke-dasharray="1 9"/>
-            <ellipse cx="380" cy="380" rx="355" ry="128" transform="rotate(-32 380 380)" stroke-dasharray="2 7"/>
-            <line x1="380" y1="30" x2="380" y2="730"/>
-            <line x1="30" y1="380" x2="730" y2="380"/>
-            <path d="M50 430 Q300 640 710 300" stroke-dasharray="1 8"/>
-          </g>
-          <circle cx="606" cy="246" r="8" fill="currentColor"/>
-          <circle cx="380" cy="50" r="5" fill="currentColor"/>
-        </svg>
-
-        <!-- 左侧小字注释：改这里的身份描述，░ 是装饰符号 -->
-        <p class="comment hero__comment">
-          <span>░</span> M IS A DESIGNER &amp;<br>
-          <span>░</span> DEVELOPER MAKING QUIET<br>
-          <span>░</span> THINGS FOR SCREENS,<br>
-          <span>░</span> AND A LITTLE SOUND
-        </p>
-
-        <!-- 拼贴容器：信纸、剪报、通行证、回形针叠在一起；大小、偏移在 style.css 的 .dossier 附近改 -->
-        <div class="dossier">
-          <!-- 信纸：首屏的自我介绍；抬头 / 地点 / 字段 / 正文 / 中文一句 / 签名都可以改 -->
-          <article class="brief paper" aria-label="A short introduction letter from M">
-            <!-- 信纸抬头：你的名字 / 工作室名 + 编号 -->
-            <div class="brief__head">
-              <span>M DESIGN &amp; DEVELOPMENT</span>
-              <span>NO. 0007</span>
-            </div>
-            <!-- 地点与年份；下面三行是收件信息 TO / FROM / SUBJECT -->
-            <p class="brief__meta">SHANGHAI / REMOTE — EST. 2003</p>
-            <p class="brief__field">TO: <u>VISITOR</u></p>
-            <p class="brief__field">FROM: <u>M</u></p>
-            <p class="brief__field">SUBJECT: <mark>a short introduction</mark></p>
-            <!-- 英文正文：可增删段落 -->
-            <p class="brief__body">Hello. I'm M — a designer who writes code and a developer who still draws. I make interfaces, small websites, and a little sound on the side.</p>
-            <p class="brief__body">Most of it is quiet. Some of it is best heard at 2 a.m.</p>
-            <!-- 中文一句话：字体是 Fusion Pixel，字号继承信纸正文 -->
-            <p class="brief__zh zh">「白天做界面，夜里做一些没什么人看的东西。」</p>
-            <p class="brief__sign">— M, 02:13</p>
-            <!-- 右下角印章：可改文字，也可以整行删掉 -->
-            <span class="stamp" aria-hidden="true">APPROVED<br>FOR DEPARTURE</span>
-          </article>
-
-          <!-- 牛皮纸剪报：大标题、点阵图、正文。剪报底色在 style.css 的 .clipping 里改 -->
-          <aside class="clipping paper" aria-label="A newspaper clipping about M">
-            <p class="clipping__title">EVIDENCE OF<br>QUIET WORK<br>IN PROGRESS</p>
-            <!-- 点阵图：纯 SVG pattern 画出来的，可替换或删掉 -->
-            <svg class="dither" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-              <defs>
-                <pattern id="ditherPattern" width="8" height="8" patternUnits="userSpaceOnUse">
-                  <rect width="8" height="8" fill="#d7c3a2"/>
-                  <g fill="#2b2b2b">
-                    <rect x="0" y="0" width="4" height="4"/>
-                    <rect x="4" y="4" width="4" height="4"/>
-                    <rect x="4" y="0" width="2" height="2"/>
-                    <rect x="0" y="6" width="2" height="2"/>
-                    <rect x="6" y="2" width="2" height="4"/>
-                  </g>
-                </pattern>
-              </defs>
-              <rect width="120" height="120" fill="url(#ditherPattern)"/>
-            </svg>
-            <!-- 剪报正文 -->
-            <p class="clipping__copy">Subject was last seen redesigning the same button for the ninth time. Associates describe the current condition as “probably fine”. Further updates to follow.</p>
-          </aside>
-
-          <!-- 深色通行证：纯装饰，读屏器会忽略；号码和文字随意改 -->
-          <div class="pass" aria-hidden="true">
-            <div class="pass__head"><span>M / ACCESS</span><span>NO. 07</span></div>
-            <div class="pass__matrix"></div>
-            <div class="pass__num">07</div>
-            <div class="pass__foot"><span>STAFF</span><span>ALL AREAS</span></div>
-          </div>
-
-          <!-- 回形针：纯装饰 SVG -->
-          <svg class="paperclip" viewBox="0 0 48 120" fill="none" aria-hidden="true" focusable="false">
-            <path d="M32 36v62a10 10 0 0 1-20 0V18a14 14 0 0 1 28 0v74a18 18 0 0 1-36 0V34" stroke="currentColor" stroke-width="4" stroke-linecap="square"/>
-          </svg>
-        </div>
-      </div>
+  <!-- 简版顶栏 -->
+  <header class="page-top" id="top">
+    <div class="wrap page-top__wrap">
+      <a class="page-top__brand" href="#top">
+        <span class="plate plate--en">M</span><sup class="version">v.2026</sup>
+      </a>
     </div>
   </header>
 
   <main id="main">
-    <!-- ============================================================
-         DEPARTURES BOARD 出发板（同时也是站内导航）
-         每一行都是一个链接：href="#work" 跳到项目区，以此类推
-         改：导航文字、右侧备注、链接目标，或增删整行
-         小屏会自动隐藏 DEPARTING / REMARKS 两列
-         ============================================================ -->
-    <section class="board-section" aria-label="Site departures board">
-      <div class="wrap">
-        <div class="board-top">
-          <p class="comment">░ DEPARTURES / 点击一行，前往对应区域</p>
-          <!-- 实时时钟：JS 会按 data-clock 标记每秒更新时间，不用手动改数字 -->
-          <p class="board-clock">LOCAL TIME <b data-clock>02:13:45</b> · SHANGHAI</p>
-        </div>
-        <!-- 导航表：表头一行 + 4 行链接 -->
-        <nav class="board" aria-label="Site sections">
-          <div class="board__row board__row--head" aria-hidden="true">
-            <span>DESTINATION ↑</span>
-            <span class="board__departing">DEPARTING</span>
-            <span class="board__gate">GATE</span>
-            <span class="board__remarks">REMARKS</span>
-          </div>
-          <!-- 第 1 行：跳到项目区 -->
-          <a class="board__row" href="#work">
-            <span class="board__dest">SELECTED WORK</span>
-            <span class="board__departing">NOW</span>
-            <span class="board__gate">01</span>
-            <span class="board__remarks">THREE SMALL THINGS</span>
-          </a>
-          <!-- 第 2 行：跳到关于我 -->
-          <a class="board__row" href="#about">
-            <span class="board__dest">ABOUT</span>
-            <span class="board__departing">ANYTIME</span>
-            <span class="board__gate">02</span>
-            <span class="board__remarks">PERSONNEL FILE</span>
-          </a>
-          <!-- 第 3 行：跳到日志 -->
-          <a class="board__row" href="#log">
-            <span class="board__dest">LOGBOOK</span>
-            <span class="board__departing">SOMETIMES</span>
-            <span class="board__gate">03</span>
-            <span class="board__remarks">NOTES FROM THE DESK</span>
-          </a>
-          <!-- 第 4 行：跳到联系方式 -->
-          <a class="board__row" href="#contact">
-            <span class="board__dest">CONTACT</span>
-            <span class="board__departing">OPEN</span>
-            <span class="board__gate">04</span>
-            <span class="board__remarks">THE INBOX IS OPEN</span>
-          </a>
-        </nav>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         MANIFESTO 宣言大字
-         每行是一个 span；mark 包住的字会有绿色高亮；最后是闪烁光标
-         字号在 style.css 的 .manifesto__title 改
-         ============================================================ -->
-    <section class="manifesto" aria-labelledby="manifesto-title">
-      <div class="wrap">
-        <p class="comment">░ NOTICE / 请注意</p>
-        <!-- 大字宣言：改这几行文字即可 -->
-        <h2 class="manifesto__title" id="manifesto-title">
-          <span class="line"><mark>QUIET THINGS,</mark></span>
-          <span class="line">DESIGNED CAREFULLY,</span>
-          <span class="line">SHIPPED SLOWLY.<span class="cursor" aria-hidden="true"></span></span>
-        </h2>
-        <!-- 下方两栏：左边中文，右边英文 -->
-        <div class="manifesto__lower">
-          <p class="zh-lead">做安静的界面，也做一点声音。<br>不着急，慢慢做完。</p>
-          <p class="manifesto__copy">I care about the small, exact parts of a thing: how a button responds, the weight of a line, the pause before a page loads. Most of my work starts as a note and ends as something you can click.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         01 / SELECTED WORK 项目 / 作品
-         三个项目对应三种票根皮肤：
-           01 深色登机牌、02 白色收据、03 绿色行李牌
-         每个项目是一整个 item 块，复制 / 删除整块即可增删
-         每块里：标题、中文名、描述、底部 details 里的案卷都可以改
-         ============================================================ -->
+    <!-- 作品 -->
     <section class="work" id="work" aria-labelledby="work-title">
       <div class="wrap">
-        <!-- 区块标题与右侧一句说明 -->
         <div class="section-head">
           <p class="comment">░ 01 / SELECTED WORK — 做过的几个小东西</p>
           <div class="section-head__row">
@@ -252,25 +44,11 @@
           </div>
         </div>
 
-        <!-- 项目列表 -->
         <div class="tickets">
-          <!-- ★★ 现场拆解：一个完整项目怎么读、怎么增删 ★★
-               每个项目是一整块（就是下面「项目 01」那一大段代码）。
-               找项目：搜「WHITE NOISE」「BLANK」「OFFLINE」三个标题。
-               改内容：只看尖括号中间的字——
-                 标题     WHITE NOISE / 白噪音
-                 描述     A sound page that plays ...
-                 FROM/TO  NOISE → CALM
-                 底部     OPEN CASE FILE 点开后的 ROLE / STACK / NOTE
-               加项目：复制一整个项目块，改里面的字；
-               删项目：删掉一整个项目块。
-               ★ 复制后记得把 aria-labelledby="work-xxx" 和 id="work-xxx"
-                 改成不重复的新名字，比如 work-new。 -->
           <div class="item item--pass">
             <p class="comment item__caption">FIG. 001 / SOUND &amp; WEB / 2026</p>
             <article class="ticket ticket--dark" aria-labelledby="work-white-noise">
               <div class="ticket__body pass-ticket">
-                <!-- 左侧主票面 -->
                 <div class="pass-ticket__main">
                   <div class="pass-ticket__head"><span>M AIR / BOARDING PASS</span><span>NO. WN-001</span></div>
                   <h3 class="pass-ticket__title" id="work-white-noise">WHITE NOISE</h3>
@@ -281,7 +59,6 @@
                     <div><small>TO</small><span>CALM</span></div>
                   </div>
                   <p class="pass-ticket__desc">A sound page that plays nothing but room tone — to cover the sound from downstairs.</p>
-                  <!-- 四个字段：PASSENGER / GATE / SEAT / DATE -->
                   <dl class="pass-ticket__fields">
                     <div><dt>PASSENGER</dt><dd>M</dd></div>
                     <div><dt>GATE</dt><dd>01</dd></div>
@@ -289,7 +66,6 @@
                     <div><dt>DATE</dt><dd>2026</dd></div>
                   </dl>
                 </div>
-                <!-- 右侧票根：装饰性的 ADMIT ONE、条码、GATE、类型 -->
                 <div class="pass-ticket__stub" aria-hidden="true">
                   <span>ADMIT ONE</span>
                   <span class="barcode"></span>
@@ -297,7 +73,6 @@
                   <span>SOUND / WEB</span>
                 </div>
               </div>
-              <!-- 点击展开的案卷：ROLE / STACK / NOTE 是三条自定义信息 -->
               <details class="case">
                 <summary>OPEN CASE FILE / 查看详情</summary>
                 <div class="case__body">
@@ -309,7 +84,6 @@
             </article>
           </div>
 
-          <!-- 项目 02：白色收据。改店名 / 编号 / 中文大标题 / 描述 / 四项数据 / 合计 / 底部案卷 -->
           <div class="item item--receipt">
             <p class="comment item__caption">FIG. 002 / PRINT / 2025</p>
             <article class="ticket ticket--receipt" aria-labelledby="work-blank">
@@ -323,7 +97,6 @@
                 <h3 class="receipt__title zh" id="work-blank">空白</h3>
                 <p class="receipt__desc">A 200-page blank book that records days on which nothing happened.</p>
                 <div class="rule rule--dash" aria-hidden="true"></div>
-                <!-- 收据的四项数据 -->
                 <dl class="receipt__list">
                   <div><dt>PAGES</dt><dd>200</dd></div>
                   <div><dt>EVENTS</dt><dd>0</dd></div>
@@ -335,7 +108,6 @@
                 <span class="barcode receipt__barcode" aria-hidden="true"></span>
                 <p class="receipt__zh zh">一本 200 页的空白书，记录什么都没发生的日子。</p>
               </div>
-              <!-- 点击展开的案卷详情 -->
               <details class="case">
                 <summary>OPEN CASE FILE / 查看详情</summary>
                 <div class="case__body">
@@ -346,7 +118,6 @@
             </article>
           </div>
 
-          <!-- 项目 03：绿色行李牌。改标题 / 中文名 / 描述 / 底部案卷；柱状图每根高度写在自己的 style 里 -->
           <div class="item item--tag">
             <p class="comment item__caption">FIG. 003 / WEB &amp; INTERACTIVE / 2024</p>
             <article class="ticket ticket--tag" aria-labelledby="work-offline">
@@ -356,7 +127,6 @@
                 <h3 class="bagtag__title" id="work-offline">OFFLINE<br>LOG</h3>
                 <p class="bagtag__zh zh">离线记录</p>
                 <p class="bagtag__desc">Every night I turned my phone off, plotted for a whole year.</p>
-                <!-- 柱状图：12 根柱子，每根高度写在它自己的 style 里，改百分比即可 -->
                 <div class="bagtag__chart" role="img" aria-label="Twelve bars, one for each month, showing how early the phone was switched off">
                   <i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:44%"></i>
                   <i style="--h:67%"></i><i style="--h:58%"></i><i style="--h:72%"></i>
@@ -365,7 +135,6 @@
                 </div>
                 <div class="bagtag__foot"><span>WEB / INTERACTIVE</span><span>2024</span></div>
               </div>
-              <!-- 点击展开的案卷详情 -->
               <details class="case">
                 <summary>OPEN CASE FILE / 查看详情</summary>
                 <div class="case__body">
@@ -378,250 +147,21 @@
         </div>
       </div>
     </section>
-
-    <!-- ============================================================
-         02 / 关于我（PERSONNEL FILE 档案）
-         左侧：ID 档案卡；右侧：中英文介绍、引用、能力条、近况
-         ============================================================ -->
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <!-- 区块标题与右侧一句说明 -->
-        <div class="section-head">
-          <p class="comment">░ 02 / PERSONNEL FILE — 一份不太正式的档案</p>
-          <div class="section-head__row">
-            <h2 class="section-title" id="about-title">PERSONNEL FILE</h2>
-            <p class="section-note">The official version, or as official as it gets around here.</p>
-          </div>
-        </div>
-
-        <div class="about__grid">
-          <!-- 左侧 ID 档案卡：姓名 / 编号 / 大字 / 四条字段 / 底部一行小字 -->
-          <aside class="idcard" aria-label="Personnel card for Lin">
-            <!-- 卡片顶部：姓名 + 编号 -->
-            <div class="idcard__top"><span>M</span><span>FILE NO. 0007</span></div>
-            <!-- 卡片中间的大字：中文名或代号；字号在 style.css 的 .idcard__char 改 -->
-            <div class="idcard__char zh" aria-hidden="true">M</div>
-            <!-- 四条字段：ROLE / ORIGIN / SINCE / STATUS -->
-            <dl class="idcard__fields">
-              <div><dt>ROLE</dt><dd>DESIGNER / DEVELOPER</dd></div>
-              <div><dt>ORIGIN</dt><dd>SHANGHAI / REMOTE</dd></div>
-              <div><dt>SINCE</dt><dd>2003</dd></div>
-              <div><dt>STATUS</dt><dd><span class="chip"><span class="blink-dot" aria-hidden="true"></span>AVAILABLE</span></dd></div>
-            </dl>
-            <p class="idcard__foot">IF FOUND, PLEASE RETURN TO THE INTERNET.</p>
-          </aside>
-
-          <!-- 右侧正文 -->
-          <div class="about__body">
-            <!-- 中文简介（24px 大字） -->
-            <p class="zh-lead about__lead">这是我的第一个个人网站，我在尝试借助ai学习一些基础的编程知识。</p>
-            <!-- 英文简介 -->
-            <p class="about__en">This is my first personal website, where I'm trying to learn some basic programming skills with the help of AI.</p>
-
-            <!-- 引用区：中文一句 + 英文翻译；左边竖线的颜色在 style.css 的 .quote 里改 -->
-            <blockquote class="quote">
-              <p class="zh">「学无止境」</p>
-              <p class="quote__en">There is no end to learning.</p>
-            </blockquote>
-
-            <!-- ★★ 现场拆解：能力条（改百分比）★★
-                 每行是一条能力：
-                 <i style="width:82%"></i>   ← 82% 就是这条黑条的长度
-                 同一行最后面的 <b>82</b>    ← 右边显示的数字，要跟上面一致
-                 改法：把 82 改成新数字，两个 82 一起改（还有外层 aria-label 里的数字）。 -->
-            <div class="gauges" role="img" aria-label="Self-reported gauges: design 82, code 64, sound 41, patience 23">
-              <div class="gauge"><span>DESIGN</span><span class="gauge__bar"><i style="width:82%"></i></span><b>82</b></div>
-              <div class="gauge"><span>CODE</span><span class="gauge__bar"><i style="width:64%"></i></span><b>64</b></div>
-              <div class="gauge"><span>SOUND</span><span class="gauge__bar"><i style="width:41%"></i></span><b>41</b></div>
-              <div class="gauge"><span>PATIENCE</span><span class="gauge__bar"><i style="width:23%"></i></span><b>23</b></div>
-              <p class="gauges__note">SELF-REPORTED · 仅供参考</p>
-            </div>
-
-            <!-- 近况列表：BUILDING / LISTENING / READING / STATUS -->
-            <dl class="currently">
-              <div><dt>BUILDING</dt><dd>this site, slowly <span class="currently__pct">68%</span></dd></div>
-              <div><dt>LISTENING</dt><dd>an album from 2003, on repeat no. 41</dd></div>
-              <div><dt>READING</dt><dd>a book, page 88, stuck for a week</dd></div>
-              <div><dt>STATUS</dt><dd>open for select projects</dd></div>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         03 / LOGBOOK 日志
-         每条日志是一个 details 块：summary 是折叠时的标题行，点开显示正文
-         复制 / 删除整块即可增删；日期、标题、中文小标题、时长、正文都可改
-         ============================================================ -->
-    <section class="log" id="log" aria-labelledby="log-title">
-      <div class="wrap">
-        <!-- 区块标题与右侧一句说明 -->
-        <div class="section-head">
-          <p class="comment">░ 03 / LOGBOOK — 记下一些不值一提的事</p>
-          <div class="section-head__row">
-            <h2 class="section-title" id="log-title">LOGBOOK</h2>
-            <p class="section-note">Field notes from a quiet practice. Open one; most of them are short.</p>
-          </div>
-        </div>
-
-        <!-- 日志列表；第一行是表头 -->
-        <div class="logbook">
-          <div class="log__head-row" aria-hidden="true">
-            <span>DATE</span><span>ENTRY</span><span>READ</span><span></span>
-          </div>
-
-          <!-- 日志第 1 条 -->
-          <details class="log-row">
-            <summary>
-              <span class="log-row__date">2026.11.23</span>
-              <span class="log-row__title-wrap">
-                <span class="log-row__title">ON KEEPING A SMALL SITE</span>
-                <span class="log-row__zh zh">把网站做小</span>
-              </span>
-              <span class="log-row__len">3 MIN</span>
-              <span class="log-row__toggle" aria-hidden="true">+</span>
-            </summary>
-            <div class="log-row__body">
-              <p class="zh">这个网站只有两个字体文件、一个样式表和一个很小的脚本。没有框架，没有分析工具，也没有 cookie 提示。我把能删的都删了，剩下的就是它本来的样子。</p>
-              <p class="log-row__en">Two font files, one stylesheet, one small script. No framework, no analytics, no cookie banner. I removed everything I could. What's left is the site.</p>
-            </div>
-          </details>
-
-          <!-- 日志第 2 条 -->
-          <details class="log-row">
-            <summary>
-              <span class="log-row__date">2026.10.08</span>
-              <span class="log-row__title-wrap">
-                <span class="log-row__title">NINE VERSIONS OF ONE BUTTON</span>
-                <span class="log-row__zh zh">同一个按钮的第九版</span>
-              </span>
-              <span class="log-row__len">2 MIN</span>
-              <span class="log-row__toggle" aria-hidden="true">+</span>
-            </summary>
-            <div class="log-row__body">
-              <p class="zh">第九版和第一版几乎一样。中间那七版，是为了确认第一版是对的。</p>
-              <p class="log-row__en">The ninth version is almost the same as the first. The seven in between were how I found out.</p>
-            </div>
-          </details>
-
-          <!-- 日志第 3 条 -->
-          <details class="log-row">
-            <summary>
-              <span class="log-row__date">2026.09.17</span>
-              <span class="log-row__title-wrap">
-                <span class="log-row__title">A PAGE THAT ONLY PLAYS HUM</span>
-                <span class="log-row__zh zh">一个只放杂音的页面</span>
-              </span>
-              <span class="log-row__len">4 MIN</span>
-              <span class="log-row__toggle" aria-hidden="true">+</span>
-            </summary>
-            <div class="log-row__body">
-              <p class="zh">录了三十七段房间里的声音，最后只留下四段。它们都不像音乐，更像有人在隔壁房间，但你不确定在做什么。</p>
-              <p class="log-row__en">Thirty-seven recordings of rooms, four kept. None of them are music. They sound like someone is in the next room and you're not sure what they're doing.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         04 / CONTACT 联系（深色区）
-         左边：大标题、中英文文案、接单状态、邮箱、复制按钮、社交链接
-         右边：装饰性的回程票
-         ============================================================ -->
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <p class="comment comment--on-dark">░ 04 / CONTACT — 说声你好</p>
-        <div class="contact__grid">
-          <!-- 左侧联系信息 -->
-          <div class="contact__left">
-            <!-- 三行大标题：第三行 mark 是橙色高亮 -->
-            <h2 class="contact__title" id="contact-title">
-              <span>LET'S MAKE</span>
-              <span>SOMETHING</span>
-              <mark>QUIET.</mark>
-            </h2>
-            <!-- 中英文招揽语 / 联系说明 -->
-            <p class="zh contact__zh">有想做的事，或者只是想说声 hello。写信给我，通常会在 1–3 天内回复。</p>
-            <p class="contact__en">Open for select freelance projects, collaborations and interesting problems. If the inbox behaves, I reply within 1–3 days.</p>
-            <!-- 接单状态小字：改文字即可，小方点是装饰 -->
-            <p class="statusline"><span class="blink-dot" aria-hidden="true"></span> AVAILABLE FOR SELECT PROJECTS / 可接新项目</p>
-            <!-- ★★ 现场拆解：邮箱，一共要改 3 处（都搜 hello@example.com）★★
-                 ① href="mailto:hello@example.com"
-                    改引号里的邮箱 = 别人点这行字时，打开的发信地址
-                 ② data-copy="hello@example.com"
-                    改引号里的邮箱 = 点「复制邮箱」按钮时复制的地址
-                 ③ 下面那行大写 HELLO@EXAMPLE.COM
-                    改成你的邮箱大写 = 页面上显示给访客看的字
-                 三处必须一致，否则别人复制/点开的地址对不上。 -->
-            <div class="contact__mail">
-              <a class="email" href="mailto:hello@example.com">HELLO@EXAMPLE.COM <span aria-hidden="true">↗</span></a>
-              <div class="copy-row">
-                <button class="copy-btn" type="button" data-copy="hello@example.com">COPY ADDRESS / 复制邮箱</button>
-                <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
-              </div>
-            </div>
-            <!-- ★★ 现场拆解：社交链接（每个 <li> 是一行）★★
-                 以 GitHub 那行为例：
-                 <a href="https://github.com/">GITHUB ↗</a>
-                 ├─ <a ...>        链接指令
-                 ├─ href="..."     网址，写在这对引号里面 ← 只改这里
-                 └─ GITHUB ↗       页面上显示的字
-                 改法：把 https://github.com/ 换成 https://github.com/你的用户名
-                 同理把 x.com、instagram.com 换成你的主页。
-                 想删掉某个平台：整行 <li> ... </li> 删掉即可。
-                 想加平台：复制一整行 <li>，改网址和显示名。 -->
-            <ul class="socials" aria-label="Elsewhere">
-              <li><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GITHUB <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer">X / TWITTER <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">INSTAGRAM <span aria-hidden="true">↗</span></a></li>
-            </ul>
-            <p class="contact__fine">NO FORM. NO NEWSLETTER. JUST AN INBOX.</p>
-          </div>
-
-          <!-- 右侧回程票：纯装饰，可改 YOU → LIN、FROM / TO / GATE / SEAT 与座位号 -->
-          <aside class="contact-card" aria-label="A return ticket to say hello">
-            <div class="contact-card__main">
-              <div class="contact-card__head"><span>RETURN TICKET</span><span>NO. 0004</span></div>
-              <div class="contact-card__route"><span>YOU</span><b aria-hidden="true">→</b><span>LIN</span></div>
-              <dl class="contact-card__fields">
-                <div><dt>FROM</dt><dd>A HELLO</dd></div>
-                <div><dt>TO</dt><dd>A REPLY</dd></div>
-                <div><dt>GATE</dt><dd>INBOX</dd></div>
-                <div><dt>SEAT</dt><dd>07A</dd></div>
-              </dl>
-            </div>
-            <div class="contact-card__stub" aria-hidden="true">
-              <span>ADMIT ONE</span>
-              <b>07A</b>
-              <span class="barcode"></span>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- ============================================================
-       页脚 FOOTER
-       名字 / 年份、当前时间、字体署名与许可链接
-       ============================================================ -->
+  <!-- 页脚 -->
   <footer class="footer">
     <div class="wrap">
       <div class="footer__grid">
-        <!-- 第一列：名字 + 版权年份 -->
         <div class="footer__col">
           <p class="footer__big">M</p>
           <p class="footer__small">© 2026 — built quietly, by hand.</p>
         </div>
-        <!-- 第二列：实时时钟（JS 更新，data-clock 标记）+ 时区说明 -->
         <div class="footer__col">
           <p class="footer__label">LOCAL TIME · SHANGHAI</p>
           <p class="footer__clock" data-clock>02:13:45</p>
           <p class="footer__small">UTC+8 · probably awake</p>
         </div>
-        <!-- 第三列：字体署名与许可链接（OFL 许可需保留） -->
         <div class="footer__col footer__col--right">
           <p class="footer__label">COLOPHON</p>
           <p class="footer__small">Type: Departure Mono by Helena Zhang &amp; Fusion Pixel by TakWolf — SIL OFL 1.1. <a href="assets/fonts/OFL-DepartureMono.txt" target="_blank" rel="noopener">Departure license</a> / <a href="assets/fonts/OFL-FusionPixel.txt" target="_blank" rel="noopener">Fusion license</a>.</p>
@@ -631,7 +171,6 @@
     </div>
   </footer>
 
-  <!-- 全站唯一的脚本：实时时钟 + 复制邮箱；要改时区去 assets/js/site.js -->
   <script src="assets/js/site.js" defer></script>
 </body>
 </html>
