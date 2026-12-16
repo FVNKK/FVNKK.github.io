@@ -1,58 +1,12 @@
 <!DOCTYPE html>
 <!--
-  ══════════════════════════════════════════════════════════════
-  零基础阅读指南 —— 先读这 20 行，再往下翻代码
-  ══════════════════════════════════════════════════════════════
-
-  【1】这个文件是干嘛的？
-  HTML 是网页的「骨架」，只负责一件事：页面上有什么文字、链接、图片。
-  颜色好不好看、字大不大、东西摆哪里，都不在这里，而在 assets/css/style.css。
-
-  【2】一行代码怎么读？（最重要）
   看下面这行真实的代码：
-
       <h1 class="wordmark">LIN / 林</h1>
-
   拆成四部分：
-
       <h1 ...>        尖括号里的叫「标签」，是给浏览器的指令，屏幕上看不到
       class="..."     给这块东西起的外号，让 CSS 按外号上颜色/字号，你不用管
       LIN / 林        尖括号外面的字，才是真正显示在屏幕上的东西 ✅ 只改这里
       </h1>           带斜杠 = 「这个标签到此结束」
-
-  【3】改文字的铁律（背下来就不会改坏）
-      ★ 只改 > 和 < 之间的字
-      ★ 尖括号 < >、引号 " "、等号 =、斜杠 / 这些符号一个都别碰
-      ★ 改坏了没关系：Ctrl+Z 撤销，或者把文件发给我帮你修
-
-  【4】你大概率要动的地方（在编辑器里按 Ctrl+F 搜索）
-      改名字      → 搜「LIN」和「林」
-      改邮箱      → 搜「hello@example.com」（一共 3 处，都要改）
-      改社交链接  → 搜「github.com」「x.com」「instagram.com」
-      改自我介绍  → 搜「白天做界面」「Hello. I'm Lin」
-      改项目      → 搜「WHITE NOISE」「BLANK」「OFFLINE」
-      改日志      → 搜「日志第 1 条」「日志第 2 条」「日志第 3 条」
-
-  ══════════════════════════════════════════════════════════════
-  下面是「个性化修改速查」（改哪里 + 去哪个文件）
-  ══════════════════════════════════════════════════════════════
-
-  ============================================================
-  LIN / 林 个人网站 · 个性化修改速查
-  ============================================================
-  这个文件只管页面结构 + 文案；配色 / 字号 / 布局在 assets/css/style.css。
-  注释只是给你的提示，全部删掉也不会影响显示。
-
-  1. 改名字：搜索 LIN、林、Lin，改下面的 title、首屏大字、信纸、档案卡、页脚
-  2. 改邮箱：搜索 hello@example.com，共 3 处：mailto 链接、data-copy、显示文字
-  3. 改社交链接：搜索 github.com、x.com、instagram.com
-  4. 改项目：搜索“改项目”那一段；每个项目是一整个 item 块
-  5. 改日志：搜索“日志第 1 条”；每条是一个 details 块
-  6. 改颜色：style.css 最上面的 :root 色板
-  7. 改时区 / 时钟：assets/js/site.js 的 timeZone
-  8. 改分享信息：下面的 description 和 og 开头的 meta
-  9. 本地预览：README.md 里有命令，不要直接双击打开
-  ============================================================
 -->
 <html lang="zh-CN">
 <head>
@@ -60,25 +14,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- 浏览器标签 / 搜索结果标题：把 LIN 和 林换成你的名字 -->
-  <title>LIN / 林 — Personal Departure Board</title>
+  <!-- 浏览器标签 -->
+  <title>M / 苗 — Personal Departure Board</title>
 
   <!-- 搜索引擎摘要：用一两句话介绍你 -->
-  <meta name="description" content="林 — designer &amp; developer. A small personal site: selected work, field notes, and a way to say hello.">
+  <meta name="description" content="苗 — designer &amp; developer. A small personal site: selected work, field notes, and a way to say hello.">
 
   <!-- 手机浏览器地址栏颜色：跟页面底色保持一致 -->
   <meta name="theme-color" content="#eeeeee">
 
   <!-- 社交平台分享卡片：同时改标题和描述即可 -->
-  <meta property="og:title" content="LIN / 林 — Personal Departure Board">
+  <meta property="og:title" content="M / 苗 — Personal Departure Board">
   <meta property="og:description" content="Designer &amp; developer making quiet things for screens — and a little sound.">
   <meta property="og:type" content="website">
-  <!-- 部署后换成你的域名，再取消注释：
-  <link rel="canonical" href="https://your-domain.com/">
-  <meta property="og:url" content="https://your-domain.com/">
-  <meta property="og:image" content="https://your-domain.com/assets/og.png">
+  <link rel="canonical" href="https://fvnkk.github.io/">
+  <meta property="og:url" content="https://fvnkk.github.io/">
+  <meta property="og:image" content="https://fvnkk.github.io/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  -->
+
   <!-- 浏览器标签小图标；想换图就改 favicon.svg -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
@@ -111,7 +64,7 @@
                改法：把 LIN 换成你的英文名，把 林 换成你的中文名，
                      把 v.2026 换成 v.你的年份。尖括号里的东西一律别动。 -->
           <h1 class="wordmark">
-            <span class="plate plate--en">LIN</span><span class="slash" aria-hidden="true">/</span><span class="plate plate--zh">林</span><sup class="version">v.2026</sup>
+            <span class="plate plate--en">M</span><span class="slash" aria-hidden="true">/</span><span class="plate plate--zh">苗</span><sup class="version">v.2026</sup>
           </h1>
           <!-- 字标下的小字：站点类型 / 档案号；都可以改 -->
           <p class="brand__sub">
@@ -146,7 +99,7 @@
 
         <!-- 左侧小字注释：改这里的身份描述，░ 是装饰符号 -->
         <p class="comment hero__comment">
-          <span>░</span> LIN IS A DESIGNER &amp;<br>
+          <span>░</span> M IS A DESIGNER &amp;<br>
           <span>░</span> DEVELOPER MAKING QUIET<br>
           <span>░</span> THINGS FOR SCREENS,<br>
           <span>░</span> AND A LITTLE SOUND
@@ -155,29 +108,29 @@
         <!-- 拼贴容器：信纸、剪报、通行证、回形针叠在一起；大小、偏移在 style.css 的 .dossier 附近改 -->
         <div class="dossier">
           <!-- 信纸：首屏的自我介绍；抬头 / 地点 / 字段 / 正文 / 中文一句 / 签名都可以改 -->
-          <article class="brief paper" aria-label="A short introduction letter from Lin">
+          <article class="brief paper" aria-label="A short introduction letter from M">
             <!-- 信纸抬头：你的名字 / 工作室名 + 编号 -->
             <div class="brief__head">
-              <span>LIN DESIGN &amp; DEVELOPMENT</span>
+              <span>M DESIGN &amp; DEVELOPMENT</span>
               <span>NO. 0007</span>
             </div>
             <!-- 地点与年份；下面三行是收件信息 TO / FROM / SUBJECT -->
             <p class="brief__meta">SHANGHAI / REMOTE — EST. 2003</p>
             <p class="brief__field">TO: <u>VISITOR</u></p>
-            <p class="brief__field">FROM: <u>LIN</u></p>
+            <p class="brief__field">FROM: <u>M</u></p>
             <p class="brief__field">SUBJECT: <mark>a short introduction</mark></p>
             <!-- 英文正文：可增删段落 -->
-            <p class="brief__body">Hello. I'm Lin — a designer who writes code and a developer who still draws. I make interfaces, small websites, and a little sound on the side.</p>
+            <p class="brief__body">Hello. I'm M — a designer who writes code and a developer who still draws. I make interfaces, small websites, and a little sound on the side.</p>
             <p class="brief__body">Most of it is quiet. Some of it is best heard at 2 a.m.</p>
             <!-- 中文一句话：字体是 Fusion Pixel，字号继承信纸正文 -->
             <p class="brief__zh zh">「白天做界面，夜里做一些没什么人看的东西。」</p>
-            <p class="brief__sign">— LIN, 02:13</p>
+            <p class="brief__sign">— M, 02:13</p>
             <!-- 右下角印章：可改文字，也可以整行删掉 -->
             <span class="stamp" aria-hidden="true">APPROVED<br>FOR DEPARTURE</span>
           </article>
 
           <!-- 牛皮纸剪报：大标题、点阵图、正文。剪报底色在 style.css 的 .clipping 里改 -->
-          <aside class="clipping paper" aria-label="A newspaper clipping about Lin">
+          <aside class="clipping paper" aria-label="A newspaper clipping about M">
             <p class="clipping__title">EVIDENCE OF<br>QUIET WORK<br>IN PROGRESS</p>
             <!-- 点阵图：纯 SVG pattern 画出来的，可替换或删掉 -->
             <svg class="dither" viewBox="0 0 120 120" aria-hidden="true" focusable="false">

@@ -1,4 +1,4 @@
-# LIN / 林 — Personal Departure Board
+# MIAO / 苗 — Personal Departure Board
 
 一个参考 [departuremono.com](https://departuremono.com/) 气质的个人网站：浅灰底、11px 像素网格、机场登机牌/档案/收据拼贴、大字号宣言，以及深色收尾。
 
