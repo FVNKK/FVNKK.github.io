@@ -1,4 +1,4 @@
-# MIAO / 苗 — Personal Departure Board
+# Personal Departure Board
 
 一个参考 [departuremono.com](https://departuremono.com/) 的个人网站
 
@@ -14,7 +14,7 @@ departure-site/
 └─ assets/
    ├─ css/style.css               # 设计变量、排版、响应式、动效
    ├─ js/site.js                  # 上海时间 + 复制邮箱
-   ├─ og.png                      # 1200×630 社交分享图（可选）
+   ├─ og.png                      # 1200×630 社交分享图
    └─ fonts/
       ├─ DepartureMono-1.500.woff2          # 拉丁/符号像素字体
       ├─ FusionPixel-12px-zh_hans.woff2     # 中文像素字体
